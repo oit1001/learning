@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>國三英文二模（B1–B4）一小時互動複習講義</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: "Inter", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mask-answer .correct-text {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.2s ease;
+    }
+    .mask-answer .correct-box.revealed .correct-text {
+      filter: none;
+      user-select: auto;
+    }
+    .correct-box .reveal-hint {
+      display: none;
+    }
+    .mask-answer .correct-box:not(.revealed) .reveal-hint {
+      display: inline-flex;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-12">
+  <!-- Sticky Top Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-3 pb-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">
+            國三英文二模（B1–B4）一小時互動複習講義
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            已整合「翰林雲端學院」二模必考考點與五大動詞
+          </p>
+        </div>
+
+        <!-- Timer & Mask Controls -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <div class="flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1.5">
+            <span class="text-xs font-medium text-slate-500">計時</span>
+            <span id="timerDisplay" class="font-mono text-sm font-bold text-slate-800 w-12 text-center">60:00</span>
+            <button id="timerToggleBtn" type="button" class="text-xs font-semibold px-2 py-1 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 active:scale-95 transition">開始</button>
+            <button id="timerResetBtn" type="button" class="text-xs font-medium px-1.5 py-1 rounded-lg text-slate-600 hover:bg-slate-200 transition" title="重設計時器">重設</button>
+          </div>
+          <button id="maskToggleBtn" type="button" class="text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 active:scale-95 transition">
+            遮住 O 例句
+          </button>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="mt-2.5 flex items-center gap-3">
+        <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <span id="progressText" class="text-xs font-semibold text-slate-600 whitespace-nowrap">已掌握 0 / 22 個重點</span>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav id="tabNav" class="mt-3 flex gap-1.5 overflow-x-auto no-scrollbar pb-1" role="tablist">
+        <button data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-indigo-600 text-white shadow-sm">總覽 &amp; 口訣</button>
+        <button data-tab="part1" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">第一段 B1–B2</button>
+        <button data-tab="part2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">第二段 B3 核心</button>
+        <button data-tab="part3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">第三段 B4 殺手</button>
+        <button data-tab="quiz16" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">16 題分重點</button>
+        <button data-tab="quiz6" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">6 題實戰快篩</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 space-y-6">
+    <!-- TAB: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- 60 min pacing -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">60 分鐘平板帶讀節奏</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5">
+            <div class="text-xs font-bold text-indigo-600">00–10 分</div>
+            <div class="font-bold text-slate-900 mt-1">第一段 B1–B2</div>
+            <div class="text-xs text-slate-600 mt-1">時態訊號詞、助動詞磁鐵、頻率副詞</div>
+          </div>
+          <div class="rounded-xl bg-indigo-50/60 border border-indigo-200 p-3.5">
+            <div class="text-xs font-bold text-indigo-600">10–25 分</div>
+            <div class="font-bold text-slate-900 mt-1">第二段 B3 核心</div>
+            <div class="text-xs text-slate-600 mt-1">to V / V-ing、雙意思動詞、授與／花費</div>
+          </div>
+          <div class="rounded-xl bg-amber-50/60 border border-amber-200 p-3.5">
+            <div class="text-xs font-bold text-amber-700">25–45 分</div>
+            <div class="font-bold text-slate-900 mt-1">第三段 B4 殺手</div>
+            <div class="text-xs text-slate-600 mt-1">比較級、連綴／感官／使役、連接詞</div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/60 border border-emerald-200 p-3.5">
+            <div class="text-xs font-bold text-emerald-700">45–55 分</div>
+            <div class="font-bold text-slate-900 mt-1">6 題實戰快篩</div>
+            <div class="text-xs text-slate-600 mt-1">現場點選作答，立即看對錯解析</div>
+          </div>
+          <div class="rounded-xl bg-rose-50/60 border border-rose-200 p-3.5">
+            <div class="text-xs font-bold text-rose-700">55–60 分</div>
+            <div class="font-bold text-slate-900 mt-1">錯題收斂口訣</div>
+            <div class="text-xs text-slate-600 mt-1">只看 3 條考前 3 秒檢查規則</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 翰林雲端學院 screenshot highlight -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">截圖重點速查：二模五大必考動詞</h2>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">翰林雲端學院必考清單</span>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <button type="button" data-jump="part3" class="jump-chip px-4 py-2 rounded-xl text-sm font-bold bg-amber-100 text-amber-900 hover:bg-amber-200 transition">連綴動詞</button>
+          <button type="button" data-jump="part3" class="jump-chip px-4 py-2 rounded-xl text-sm font-bold bg-sky-100 text-sky-900 hover:bg-sky-200 transition">使役動詞</button>
+          <button type="button" data-jump="part2" class="jump-chip px-4 py-2 rounded-xl text-sm font-bold bg-emerald-100 text-emerald-900 hover:bg-emerald-200 transition">授與動詞</button>
+          <button type="button" data-jump="part3" class="jump-chip px-4 py-2 rounded-xl text-sm font-bold bg-rose-100 text-rose-900 hover:bg-rose-200 transition">感官動詞</button>
+          <button type="button" data-jump="part2" class="jump-chip px-4 py-2 rounded-xl text-sm font-bold bg-violet-100 text-violet-900 hover:bg-violet-200 transition">花費動詞</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-blue-200 bg-blue-50/50 p-4">
+            <h3 class="font-bold text-blue-900 text-sm mb-2">只能接不定詞 <code class="px-1.5 py-0.5 bg-white rounded border border-blue-200">to V</code></h3>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <div class="bg-white rounded-lg px-3 py-2 border border-blue-100 font-semibold">want <span class="text-slate-500 font-normal">想要</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-blue-100 font-semibold">hope <span class="text-slate-500 font-normal">希望</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-blue-100 font-semibold">plan <span class="text-slate-500 font-normal">計畫</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-blue-100 font-semibold">decide <span class="text-slate-500 font-normal">決定</span></div>
+            </div>
+          </div>
+          <div class="rounded-xl border border-orange-200 bg-orange-50/50 p-4">
+            <h3 class="font-bold text-orange-900 text-sm mb-2">只能接動名詞 <code class="px-1.5 py-0.5 bg-white rounded border border-orange-200">V-ing</code></h3>
+            <div class="grid grid-cols-2 gap-2 text-sm">
+              <div class="bg-white rounded-lg px-3 py-2 border border-orange-100 font-semibold">enjoy <span class="text-slate-500 font-normal">享受</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-orange-100 font-semibold">finish <span class="text-slate-500 font-normal">完成</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-orange-100 font-semibold">practice <span class="text-slate-500 font-normal">練習</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border border-orange-100 font-semibold">mind <span class="text-slate-500 font-normal">介意</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <h3 class="font-bold text-slate-900 text-sm mb-3">兩者皆可但意思不同（<code class="text-blue-700">to V</code> vs. <code class="text-orange-700">V-ing</code>）</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-300 text-slate-600">
+                  <th class="py-2 pr-3 font-semibold">動詞</th>
+                  <th class="py-2 px-3 font-semibold text-blue-700">+ to V（未來／目標）</th>
+                  <th class="py-2 pl-3 font-semibold text-orange-700">+ V-ing（正在／過去／試法）</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-slate-900">stop</td>
+                  <td class="py-2.5 px-3">停下去做另一件事</td>
+                  <td class="py-2.5 pl-3">停止正在做的事</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-slate-900">forget</td>
+                  <td class="py-2.5 px-3">忘記要去做某事</td>
+                  <td class="py-2.5 pl-3">忘記曾經做過某事</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-slate-900">remember</td>
+                  <td class="py-2.5 px-3">記得要去做某事</td>
+                  <td class="py-2.5 pl-3">記得曾經做過某事</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 pr-3 font-bold text-slate-900">try</td>
+                  <td class="py-2.5 px-3">努力去做</td>
+                  <td class="py-2.5 pl-3">試試這方法</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Exam-day checklist rules -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">考場作答「最後 3 秒檢查口訣」白話拆解</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-indigo-50/70 border border-indigo-200 p-4">
+            <div class="text-xs font-bold text-indigo-700">口訣 1</div>
+            <h3 class="font-bold text-slate-900 mt-1">先找動詞與時間詞</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">看到 <code>yesterday</code> 卻選原形、或前面是 <code>enjoy / let</code> 卻沒配合後面動詞形狀，最容易粗心錯。</p>
+            <div class="mt-3 text-xs space-y-1">
+              <div class="text-rose-700 font-medium">X：He enjoys to play.</div>
+              <div class="text-emerald-700 font-semibold">O：He enjoys playing.</div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-4">
+            <div class="text-xs font-bold text-amber-800">口訣 2</div>
+            <h3 class="font-bold text-slate-900 mt-1">雙重檢查連接詞</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed"><code>although / but</code> 與 <code>because / so</code> 不能同時出現；<code>if / when</code> 後那半句偷放 <code>will</code> 就是錯的。</p>
+            <div class="mt-3 text-xs space-y-1">
+              <div class="text-rose-700 font-medium">X：If it will rain tomorrow, ...</div>
+              <div class="text-emerald-700 font-semibold">O：If it rains tomorrow, ...</div>
+            </div>
+          </div>
+          <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-4">
+            <div class="text-xs font-bold text-emerald-800">口訣 3</div>
+            <h3 class="font-bold text-slate-900 mt-1">看主詞與 it</h3>
+            <p class="text-sm text-slate-700 mt-2 leading-relaxed">「花費」看開頭主詞（人＝<code>spend/pay</code>、物＝<code>cost</code>、It＝<code>take</code>）；「給／買」把 <code>it/them</code> 放動詞正後方。</p>
+            <div class="mt-3 text-xs space-y-1">
+              <div class="text-rose-700 font-medium">X：Dad bought me it.</div>
+              <div class="text-emerald-700 font-semibold">O：Dad bought it for me.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: PART 1 -->
+    <section id="tab-part1" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 p-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">第一段：B1–B2 基礎地基（建議 10 分鐘）</h2>
+          <p class="text-sm text-slate-600 mt-0.5">右上角點「遮住 O 例句」就能讓小朋友先挑 X 錯誤那句的毛病。</p>
+        </div>
+        <button type="button" data-jump="quiz16" class="jump-chip text-sm font-semibold px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">前往練習題 →</button>
+      </div>
+      <div id="cards-part1" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- TAB: PART 2 -->
+    <section id="tab-part2" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 p-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">第二段：B3 動詞變化核心（建議 15 分鐘）</h2>
+          <p class="text-sm text-slate-600 mt-0.5">已標示「翰林二模必考」：不定詞／動名詞、<code>stop / forget / remember / try</code>、授與動詞、花費動詞。</p>
+        </div>
+        <button type="button" data-jump="quiz16" class="jump-chip text-sm font-semibold px-3.5 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition">前往練習題 →</button>
+      </div>
+      <div id="cards-part2" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- TAB: PART 3 -->
+    <section id="tab-part3" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-white rounded-2xl border border-slate-200 p-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">第三段：B4 高頻殺手區（建議 20 分鐘）</h2>
+          <p class="text-sm text-slate-600 mt-0.5">包含截圖標出的連綴動詞、感官動詞、使役動詞，以及比較級、不定代名詞與連接詞陷阱。</p>
+        </div>
+        <button type="button" data-jump="quiz6" class="jump-chip text-sm font-semibold px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition">前往 6 題快篩 →</button>
+      </div>
+      <div id="cards-part3" class="grid grid-cols-1 gap-4"></div>
+    </section>
+
+    <!-- TAB: QUIZ 16 -->
+    <section id="tab-quiz16" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">16 題 B1–B4 分重點題庫</h2>
+          <p class="text-sm text-slate-600 mt-0.5">直接點選選項即可對答案與看解析，適合邊教邊抽考。</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="score16" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">已答 0 / 16（對 0）</span>
+          <button id="filterWrong16" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition">只看錯題</button>
+          <button id="resetQuiz16" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">全部重做</button>
+        </div>
+      </div>
+      <div id="quiz16Container" class="space-y-4"></div>
+    </section>
+
+    <!-- TAB: QUIZ 6 -->
+    <section id="tab-quiz6" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">6 題實戰快篩（建議 8–10 分鐘）</h2>
+          <p class="text-sm text-slate-600 mt-0.5">涵蓋二模最容易掉分的 6 大陷阱，寫完立刻顯示對答與解析。</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="score6" class="text-sm font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-800">已答 0 / 6（對 0）</span>
+          <button id="resetQuiz6" type="button" class="text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition">全部重做</button>
+        </div>
+      </div>
+      <div id="quiz6Container" class="space-y-4"></div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- Data ----------
+    const grammarCards = {
+      part1: [
+        {
+          id: 'p1_present',
+          title: '現在簡單式（習慣、事實、真理）',
+          badge: 'B1–B2',
+          signal: 'every day / usually / always / often / on Sundays',
+          remind: '主詞第三人稱單數（he / she / it / 人名）動詞要變化：go→goes、study→studies、have→has、do→does。',
+          examples: [
+            { o: 'She <b>walks</b> to school every day.', x: 'She <b>walk</b> to school every day.' }
+          ]
+        },
+        {
+          id: 'p1_prog',
+          title: '現在進行式（當下正在發生的動作）',
+          badge: 'B1–B2',
+          signal: 'now / right now / Look! / Listen!',
+          remind: '句型為 be + V-ing；注意拼字變化：run→running、swim→swimming、make→making、write→writing。',
+          examples: [
+            { o: 'Look! The dog <b>is running</b> in the park.', x: 'Look! The dog <b>runs</b> in the park.' }
+          ]
+        },
+        {
+          id: 'p1_past',
+          title: '過去簡單式（已結束的過去動作）',
+          badge: 'B1–B2',
+          signal: 'yesterday / last night / ... ago / in 2020 / when I was a child',
+          remind: '必背不規則變化：go–went、take–took、teach–taught、buy–bought、eat–ate、see–saw、come–came、give–gave、write–wrote、read–read（發音變 red）、cost–cost、put–put。',
+          examples: [
+            { o: 'He <b>bought</b> a new bike yesterday.', x: 'He <b>buyed</b> a new bike yesterday.' }
+          ]
+        },
+        {
+          id: 'p1_aux',
+          title: '助動詞還原鐵律（疑問句／否定句）',
+          badge: 'B1–B2',
+          signal: 'do / does / did、don\'t / doesn\'t / didn\'t',
+          remind: '把助動詞想成「吸力磁鐵」：一旦出現，後面動詞一律還原成原形，不要再加 -s 或改過去式。',
+          examples: [
+            { o: 'Did you <b>eat</b> lunch with Amy?', x: 'Did you <b>ate</b> lunch with Amy?' }
+          ]
+        },
+        {
+          id: 'p1_freq',
+          title: '頻率副詞位置',
+          badge: 'B1–B2',
+          signal: 'always (100%) ＞ usually ＞ often ＞ sometimes ＞ seldom ＞ never (0%)',
+          remind: '口訣：「be 動詞後、一般動詞前」。',
+          examples: [
+            { o: 'He <b>is always</b> happy. / He <b>often reads</b> before bed.', x: 'He <b>always is</b> happy. / He <b>reads often</b> before bed.' }
+          ]
+        },
+        {
+          id: 'p1_imp',
+          title: '祈使句與 Let\'s',
+          badge: 'B1–B2',
+          signal: '直接發號施令或邀約',
+          remind: '省略主詞，直接以原形動詞開頭；否定句開頭加 Don\'t；Let\'s 的否定是 Let\'s not + 原V。',
+          examples: [
+            { o: '<b>Don\'t run</b> in the hallway. / <b>Let\'s not</b> be late.', x: '<b>Not run</b> in the hallway. / <b>Let\'s don\'t</b> be late.' }
+          ]
+        }
+      ],
+      part2: [
+        {
+          id: 'p2_future',
+          title: '未來式（will vs. be going to）',
+          badge: 'B3',
+          signal: 'tomorrow / next week / in two days / soon',
+          remind: 'will + 原V（臨時決定、預測）；be going to + 原V（事先計畫好的打算），兩者後面都是原形動詞。',
+          examples: [
+            { o: 'I <b>will visit</b> / <b>am going to visit</b> my grandma tomorrow.', x: 'I <b>will visiting</b> my grandma tomorrow.' }
+          ]
+        },
+        {
+          id: 'p2_therewill',
+          title: 'There will be 存在句（將會有……）',
+          badge: 'B3',
+          signal: '表示某時某地「將會有」活動或事物',
+          remind: '英文不能寫 will have，固定用 There will be 或 There is/are going to be（過去式為 There was/were）。',
+          examples: [
+            { o: '<b>There will be</b> a basketball game tomorrow.', x: '<b>There will have</b> a basketball game tomorrow.' }
+          ]
+        },
+        {
+          id: 'p2_tov',
+          title: '後接不定詞 to V 的高頻動詞',
+          badge: '翰林二模必考',
+          highlight: true,
+          signal: 'want 想要 / hope 希望 / plan 計畫 / decide 決定 / need / agree / learn / ask / tell',
+          remind: '偏向「還沒發生、打算未來去做」，所以後面固定接 to V。',
+          examples: [
+            { o: 'We <b>decided to go</b> home early.', x: 'We <b>decided going</b> home early.' }
+          ]
+        },
+        {
+          id: 'p2_ving',
+          title: '後接動名詞 V-ing 的高頻動詞',
+          badge: '翰林二模必考',
+          highlight: true,
+          signal: 'enjoy 享受 / finish 完成 / practice 練習 / mind 介意 / keep / avoid / give up',
+          remind: '偏向「正在進行或享受過程」，後面固定接 V-ing。',
+          examples: [
+            { o: 'She <b>enjoys reading</b> comic books.', x: 'She <b>enjoys to read</b> comic books.' }
+          ]
+        },
+        {
+          id: 'p2_gerundsubj',
+          title: '動名詞當主詞／介系詞後接 V-ing',
+          badge: 'B3',
+          signal: 'V-ing 放句首，或接在 in / on / at / for / about / of / without 後',
+          remind: 'V-ing 當主詞視為「單數」（配 is / was）；所有介系詞後面動詞一律加 -ing。',
+          examples: [
+            { o: '<b>Playing</b> sports <b>is</b> good for you. / Thanks <b>for helping</b> me.', x: '<b>Playing</b> sports <b>are</b> good for you. / Thanks <b>for help</b> me.' }
+          ]
+        },
+        {
+          id: 'p2_dual',
+          title: '兩者皆可雙意思動詞：stop / forget / remember / try',
+          badge: '翰林二模必考',
+          highlight: true,
+          signal: '同一個動詞接 to V 和接 V-ing 意思完全不同',
+          remind: 'stop（停下去做另一件事 vs. 停止正在做的事）；forget（忘記要去做 vs. 忘記曾經做過）；remember（記得要去做 vs. 記得做過）；try（努力去做 vs. 試試這方法）。',
+          examples: [
+            { o: 'He stopped <b>to drink</b> water.（停下去喝水） / He stopped <b>talking</b>.（停止講話）', x: 'He wanted to lose weight, so he stopped <b>to eat</b> fast food.（語意錯，應為 eating）' },
+            { o: 'Remember <b>to lock</b> the door.（記得要去鎖） / I remember <b>locking</b> the door.（記得鎖過了）', x: '' },
+            { o: 'Don\'t forget <b>to bring</b> it.（忘記要去做） / I forgot <b>meeting</b> him.（忘記曾經做過）', x: '' },
+            { o: 'I tried <b>to open</b> the box.（努力去做） / Try <b>restarting</b> the phone.（試試這方法）', x: '' }
+          ]
+        },
+        {
+          id: 'p2_give',
+          title: '授與動詞（to 組 / for 組）',
+          badge: '翰林五大動詞',
+          highlight: true,
+          signal: 'to 組：give / send / show / tell / teach / lend / write；for 組：buy / make / cook / get / prepare / keep',
+          remind: '「人＋物」＝「物＋to/for＋人」。若「物」是代名詞 it / them，只能緊貼動詞後面，不能丟在句尾。',
+          examples: [
+            { o: 'Please give <b>it to me</b>. / Can you show <b>them to us</b>?', x: 'Please give <b>me it</b>. / Please give <b>it for me</b>.' },
+            { o: 'Mom bought <b>it for me</b>.', x: 'Mom bought <b>me it</b>. / Mom bought <b>it to me</b>.' }
+          ]
+        },
+        {
+          id: 'p2_spend',
+          title: '花費四動詞（spend / take / cost / pay）',
+          badge: '翰林五大動詞',
+          highlight: true,
+          signal: '看開頭「主詞」秒判斷',
+          remind: 'spend（人＋時間／錢＋on N / V-ing，不接 to V）；take（It＋takes/took＋人＋時間＋to V，只花時間）；cost（物＋cost(s)＋人＋錢，三態同型）；pay（人＋pay/paid＋錢＋for＋物）。',
+          examples: [
+            { o: 'spend：I <b>spent</b> two hours <b>studying</b> English.', x: 'I <b>spent</b> two hours <b>to study</b> English.' },
+            { o: 'take：<b>It took</b> me ten minutes <b>to walk</b> to school.', x: '<b>It spent</b> me ten minutes <b>to walk</b> to school.' },
+            { o: 'cost：This pen <b>cost</b> me NT$50 yesterday.', x: 'I <b>cost</b> NT$50 on this pen yesterday.' },
+            { o: 'pay：I <b>paid</b> NT$50 <b>for</b> this pen.', x: 'I <b>paid</b> this pen <b>for</b> NT$50.' }
+          ]
+        }
+      ],
+      part3: [
+        {
+          id: 'p3_asas',
+          title: 'as ... as 與不規則比較級',
+          badge: 'B4',
+          signal: 'good/well–better–best、bad/badly–worse–worst、many/much–more–most、little–less–least、far–farther/further',
+          remind: 'as ... as 中間只能放原級（形容詞或副詞）。',
+          examples: [
+            { o: 'He runs <b>as fast as</b> me.', x: 'He runs <b>as faster as</b> me.' }
+          ]
+        },
+        {
+          id: 'p3_modcomp',
+          title: '修飾比較級的副詞',
+          badge: 'B4',
+          signal: 'much / even / a lot / a little / far',
+          remind: '表示「更……得多／一點」。very / too / so 絕對不能修飾比較級。',
+          examples: [
+            { o: 'Today is <b>much colder</b> than yesterday.', x: 'Today is <b>very colder</b> than yesterday.' }
+          ]
+        },
+        {
+          id: 'p3_ofthetwo',
+          title: 'of the two 與最高級',
+          badge: 'B4',
+          signal: 'of the two（兩者之中） vs. of all / of the three / in the class（三者以上）',
+          remind: '兩者之中限定範圍，要用「the＋比較級」；三者以上才用「the＋最高級」。',
+          examples: [
+            { o: 'Amy is <b>the taller</b> of the two girls. / Ben is <b>the tallest</b> in his class.', x: 'Amy is <b>the tallest</b> of the two girls.' }
+          ]
+        },
+        {
+          id: 'p3_linking',
+          title: '連綴動詞（看起來／聽起來／聞起來／嚐起來／感覺起來）',
+          badge: '翰林五大動詞',
+          highlight: true,
+          signal: 'look / sound / smell / taste / feel / become / get',
+          remind: '後面直接接「形容詞」；如果後面是「名詞」，中間必須加 like。',
+          examples: [
+            { o: 'The soup <b>tastes good</b>. / It <b>sounds like a good idea</b>.', x: 'The soup <b>tastes well</b>. / It <b>sounds a good idea</b>.' }
+          ]
+        },
+        {
+          id: 'p3_sense',
+          title: '感官動詞',
+          badge: '翰林五大動詞',
+          highlight: true,
+          signal: 'see / hear / watch / notice / feel',
+          remind: '＋人／物＋原V（強調事實／從頭到尾）或 V-ing（強調當時正在進行），不加 to。',
+          examples: [
+            { o: 'I saw him <b>crossing</b> / <b>cross</b> the street.', x: 'I saw him <b>to cross</b> the street.' }
+          ]
+        },
+        {
+          id: 'p3_make',
+          title: '使役動詞',
+          badge: '翰林五大動詞',
+          highlight: true,
+          signal: 'make（強迫／使）、have（叫／請）、let（讓）',
+          remind: '口訣：「老大命令不加 to」，後面一律接原形動詞。',
+          examples: [
+            { o: 'Mom <b>made me clean</b> my room.', x: 'Mom <b>made me to clean</b> my room.' }
+          ]
+        },
+        {
+          id: 'p3_indef',
+          title: '不定代名詞',
+          badge: 'B4',
+          signal: 'one ... the other / one ... another / some ... the others / some ... others',
+          remind: '兩者用 one ... the other（剩下唯一那個）；三者以上無特定用 one ... another；兩群特定用 some ... the others；無特定用 some ... others。',
+          examples: [
+            { o: 'I have two dogs. <b>One</b> is black, and <b>the other</b> is white.', x: 'I have two dogs. One is black, and <b>another</b> is white.' },
+            { o: 'I don\'t like this cup. Please show me <b>another</b> one.', x: '' }
+          ]
+        },
+        {
+          id: 'p3_conj',
+          title: '副詞子句與連接詞（中文直譯最大陷阱）',
+          badge: 'B4',
+          signal: 'although / but、because / so、when / before / after / until / if / unless',
+          remind: '① although 與 but、because 與 so 只能二選一。② when / if / before / after / until 引導的子句用現在式代替未來式，不能放 will。③ unless＝if ... not，後面不要再重複否定。',
+          examples: [
+            { o: '<b>Although</b> he was tired, he kept working.', x: '<b>Although</b> he was tired, <b>but</b> he kept working.' },
+            { o: '<b>If it rains</b> tomorrow, we will stay home.', x: '<b>If it will rain</b> tomorrow, we will stay home.' },
+            { o: '<b>Unless</b> you hurry, you will be late.', x: '<b>Unless</b> you <b>don\'t</b> hurry, you will be late.' }
+          ]
+        }
+      ]
+    };
+
+    const quiz16Data = [
+      { id: 1, tag: 'B1–B2 過去簡單式', q: 'My uncle ______ me how to ride a bike when I was seven years old.', opts: ['teach', 'teaches', 'taught', 'is teaching'], ans: 2, exp: '看到 when I was seven（過去時間），teach 過去式為 taught。' },
+      { id: 2, tag: 'B1–B2 助動詞還原', q: 'A: Did Kevin ______ his homework before dinner? B: No, he watched TV first.', opts: ['finish', 'finishes', 'finished', 'finishing'], ans: 0, exp: '看到 Did（吸力磁鐵），後面動詞一律還原原形 finish。' },
+      { id: 3, tag: 'B1–B2 頻率副詞', q: 'Tina is a good student. She ______ for school.', opts: ['never is late', 'is never late', 'late is never', 'is late never'], ans: 1, exp: '口訣「be 後動前」：有 be 動詞 is，never 放 is 後面。' },
+      { id: 4, tag: 'B1–B2 否定祈使句', q: 'The baby is sleeping right now. ______ so loudly in the living room.', opts: ['Not talk', 'Doesn\'t talk', 'Don\'t talk', 'Not to talk'], ans: 2, exp: '否定祈使句固定用 Don\'t + 原形動詞。' },
+      { id: 5, tag: 'B3 There will be', q: '______ a basketball game in the gym next Friday afternoon.', opts: ['There will have', 'There is going to have', 'There will be', 'There has'], ans: 2, exp: '英文「將會有」固定用 There will be 或 There is going to be，沒有 will have。' },
+      { id: 6, tag: 'B3 practice + V-ing', q: 'Eric practiced ______ the guitar for two hours every day before the show.', opts: ['play', 'to play', 'playing', 'played'], ans: 2, exp: 'practice 後面只接 V-ing。' },
+      { id: 7, tag: 'B3 remember + to V', q: 'Please remember ______ off the lights before you leave the classroom.', opts: ['turn', 'to turn', 'turning', 'turned'], ans: 1, exp: '提醒對方「記得要去關」（還沒關），用 remember + to V。' },
+      { id: 8, tag: 'B3 授與動詞', q: 'Those photos from Japan are so nice. Can you send ______?', opts: ['me them', 'them for me', 'them to me', 'for me them'], ans: 2, exp: 'send 配 to，且代名詞 them 只能緊貼動詞後面。' },
+      { id: 9, tag: 'B3 花費 spend', q: 'Ken ______ a lot of time reading comic books every weekend.', opts: ['spends', 'takes', 'costs', 'pays'], ans: 0, exp: '主詞是「人（Ken）」，後面有時間＋V-ing，只能選 spend。' },
+      { id: 10, tag: 'B3 花費 cost', q: 'This new pair of shoes ______ me almost NT$2,000, so I really love them.', opts: ['spent', 'took', 'cost', 'paid'], ans: 2, exp: '主詞是「物品（鞋子）」，後面有人＋金錢，只能選 cost（過去式同型）。' },
+      { id: 11, tag: 'B4 修飾比較級', q: 'The weather today is ______ colder than it was yesterday. Put on your coat!', opts: ['very', 'too', 'much', 'so'], ans: 2, exp: '修飾比較級用 much / even / a lot，不能用 very。' },
+      { id: 12, tag: 'B4 連綴動詞', q: 'The cake in the kitchen smells ______. Did Mom bake it?', opts: ['delicious', 'deliciously', 'like delicious', 'very well'], ans: 0, exp: 'smell（聞起來）後面接形容詞 delicious；接名詞才需要加 like。' },
+      { id: 13, tag: 'B4 感官動詞', q: 'When I walked past the park, I saw an old man ______ tai chi under the tree.', opts: ['does', 'did', 'to do', 'doing'], ans: 3, exp: '看到老人「正在打太極」，感官動詞 saw 後面接 V-ing（或原形 do）。' },
+      { id: 14, tag: 'B4 不定代名詞', q: 'I have two pets at home. One is a dog, and ______ is a white cat.', opts: ['other', 'another', 'the other', 'others'], ans: 2, exp: '限定「兩隻寵物」，一隻用 One，剩下唯一那隻用 the other。' },
+      { id: 15, tag: 'B4 連接詞', q: '______ it was very hot yesterday, Benny still went jogging in the afternoon.', opts: ['Although', 'Because', 'So', 'But'], ans: 0, exp: '前後轉折語氣「雖然熱，但仍去慢跑」，且句尾沒有 but，選 Although。' },
+      { id: 16, tag: 'B4 現在代未來', q: 'Please give me a call when you ______ at the train station tonight.', opts: ['arrive', 'will arrive', 'arrived', 'arriving'], ans: 0, exp: 'when 引導時間副詞子句，即使講 tonight，也用現在簡單式 arrive。' }
+    ];
+
+    const quiz6Data = [
+      { id: 1, tag: 'stop 雙意思', q: 'It\'s raining heavily outside. Let\'s stop ______ soccer and go back inside.', opts: ['play', 'to play', 'playing', 'played'], ans: 2, exp: '語意為「停止正在踢的足球」，用 stop + V-ing。' },
+      { id: 2, tag: '授與動詞 buy', q: 'Look at the new watch! Dad bought ______ yesterday.', opts: ['me it', 'it to me', 'it for me', 'for me it'], ans: 2, exp: 'buy 配 for，且受詞 it 是代名詞，必須放在動詞後面。' },
+      { id: 3, tag: '花費動詞 take', q: 'It ______ Amy almost three hours to finish her science report last night.', opts: ['spent', 'took', 'cost', 'paid'], ans: 1, exp: '主詞是 It，後接「人＋時間＋to V」，只能選 take。' },
+      { id: 4, tag: 'of the two', q: 'Of the two skirts, the blue one is ______ and fits me better.', opts: ['prettier', 'the prettier', 'prettiest', 'the prettiest'], ans: 1, exp: '看到 Of the two（兩者之中）限定範圍，用 the + 比較級。' },
+      { id: 5, tag: '使役動詞 let', q: 'Our English teacher often lets us ______ games in class to practice speaking.', opts: ['play', 'to play', 'playing', 'played'], ans: 0, exp: 'let 是使役動詞，後面接原形動詞。' },
+      { id: 6, tag: 'if 現在代未來', q: 'We will have a picnic at the park tomorrow if it ______ rain.', opts: ['won\'t', 'didn\'t', 'doesn\'t', 'isn\'t'], ans: 2, exp: 'if 引導條件副詞子句，用現在簡單式代替未來式；rain 這裡是動詞，否定助動詞用 doesn\'t。' }
+    ];
+
+    // ---------- Safe Storage ----------
+    const STORAGE_KEY = 'tw_eng_mock2_mastered_v1';
+    let mastered = {};
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) mastered = JSON.parse(raw) || {};
+    } catch (e) {
+      mastered = {};
+    }
+    function saveMastered() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(mastered));
+      } catch (e) {}
+    }
+
+    const totalCards = grammarCards.part1.length + grammarCards.part2.length + grammarCards.part3.length;
+
+    function updateProgress() {
+      const done = Object.values(mastered).filter(Boolean).length;
+      const pct = totalCards ? Math.round((done / totalCards) * 100) : 0;
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `已掌握 ${done} / ${totalCards} 個重點`;
+    }
+
+    // ---------- Render Grammar Cards ----------
+    function renderSectionCards(sectionKey, containerId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = grammarCards[sectionKey].map(card => {
+        const isDone = !!mastered[card.id];
+        const badgeClass = card.highlight
+          ? 'bg-amber-100 text-amber-800 border border-amber-200'
+          : 'bg-slate-100 text-slate-600 border border-slate-200';
+        const examplesHtml = card.examples.map(ex => `
+          <div class="space-y-1.5">
+            <div class="correct-box cursor-pointer rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-sm text-emerald-950 flex items-start gap-2 transition hover:bg-emerald-100/70" title="點一下顯示／隱藏正確例句">
+              <span class="font-bold text-emerald-700 shrink-0">O</span>
+              <div class="flex-1">
+                <span class="correct-text">${ex.o}</span>
+                <span class="reveal-hint ml-2 text-[11px] font-semibold px-1.5 py-0.5 rounded bg-white text-emerald-700 border border-emerald-300">點此看答案</span>
+              </div>
+            </div>
+            ${ex.x ? `
+              <div class="rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2 text-sm text-rose-900 flex items-start gap-2">
+                <span class="font-bold text-rose-600 shrink-0">X</span>
+                <span class="flex-1">${ex.x}</span>
+              </div>
+            ` : ''}
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border ${isDone ? 'border-emerald-300 ring-1 ring-emerald-200' : 'border-slate-200'} shadow-sm p-4 sm:p-5 transition">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="flex items-center flex-wrap gap-2">
+                <h3 class="text-base font-bold text-slate-900">${card.title}</h3>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded-full ${badgeClass}">${card.badge}</span>
+              </div>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-slate-50 border border-slate-200 hover:bg-slate-100">
+                <input type="checkbox" data-master-id="${card.id}" ${isDone ? 'checked' : ''} class="w-4 h-4 rounded text-emerald-600 accent-emerald-600" />
+                已掌握
+              </label>
+            </div>
+            <div class="mt-3 space-y-2 text-sm leading-relaxed">
+              <div class="rounded-lg bg-slate-50 border border-slate-200 px-3 py-2 text-slate-700">
+                <span class="font-bold text-slate-900">訊號詞／清單：</span>${card.signal}
+              </div>
+              <div class="text-slate-700 px-1">
+                <span class="font-bold text-indigo-700">提醒：</span>${card.remind}
+              </div>
+            </div>
+            <div class="mt-3.5 space-y-2.5">
+              ${examplesHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      container.querySelectorAll('input[data-master-id]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-master-id');
+          mastered[id] = e.target.checked;
+          saveMastered();
+          updateProgress();
+          const article = e.target.closest('article');
+          if (article) {
+            article.classList.toggle('border-emerald-300', e.target.checked);
+            article.classList.toggle('ring-1', e.target.checked);
+            article.classList.toggle('ring-emerald-200', e.target.checked);
+            article.classList.toggle('border-slate-200', !e.target.checked);
+          }
+        });
+      });
+
+      container.querySelectorAll('.correct-box').forEach(box => {
+        box.addEventListener('click', () => {
+          if (document.body.classList.contains('mask-answer')) {
+            box.classList.toggle('revealed');
+          }
+        });
+      });
+    }
+
+    // ---------- Quizzes ----------
+    const state16 = { answers: {}, onlyWrong: false };
+    const state6 = { answers: {} };
+
+    function renderQuiz(data, state, containerId, scoreId) {
+      const container = document.getElementById(containerId);
+      const answeredKeys = Object.keys(state.answers);
+      const correctCount = answeredKeys.filter(id => {
+        const q = data.find(item => String(item.id) === String(id));
+        return q && state.answers[id] === q.ans;
+      }).length;
+      document.getElementById(scoreId).textContent = `已答 ${answeredKeys.length} / ${data.length}（對 ${correctCount}）`;
+
+      const list = state.onlyWrong
+        ? data.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.ans)
+        : data;
+
+      if (state.onlyWrong && list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-600 text-sm">目前沒有答錯的題目，做得很好！</div>`;
+        return;
+      }
+
+      const letters = ['A', 'B', 'C', 'D'];
+      container.innerHTML = list.map(q => {
+        const picked = state.answers[q.id];
+        const hasPicked = picked !== undefined;
+        const isCorrect = picked === q.ans;
+
+        const optsHtml = q.opts.map((opt, idx) => {
+          let cls = 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-indigo-50 hover:border-indigo-300';
+          if (hasPicked) {
+            if (idx === q.ans) {
+              cls = 'bg-emerald-50 border-emerald-400 text-emerald-900 font-semibold';
+            } else if (idx === picked && picked !== q.ans) {
+              cls = 'bg-rose-50 border-rose-400 text-rose-900 font-semibold';
+            } else {
+              cls = 'bg-slate-50 border-slate-200 text-slate-400';
+            }
+          }
+          return `
+            <button type="button" data-qid="${q.id}" data-oidx="${idx}" class="quiz-opt text-left px-3.5 py-2.5 rounded-xl border text-sm transition active:scale-[0.99] ${cls}">
+              <span class="font-bold mr-1.5">(${letters[idx]})</span>${opt}
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">第 ${q.id} 題・${q.tag}</span>
+              ${hasPicked ? `<span class="text-xs font-bold ${isCorrect ? 'text-emerald-600' : 'text-rose-600'}">${isCorrect ? '答對了' : '答錯了'}</span>` : ''}
+            </div>
+            <p class="text-base font-medium text-slate-900 leading-relaxed mb-3.5">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${optsHtml}
+            </div>
+            ${hasPicked ? `
+              <div class="mt-3 rounded-xl px-3.5 py-2.5 text-sm ${isCorrect ? 'bg-emerald-50/80 text-emerald-900 border border-emerald-200' : 'bg-amber-50 text-amber-950 border border-amber-200'}">
+                <span class="font-bold">解析：</span>${q.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qid = Number(btn.getAttribute('data-qid'));
+          const oidx = Number(btn.getAttribute('data-oidx'));
+          state.answers[qid] = oidx;
+          renderQuiz(data, state, containerId, scoreId);
+        });
+      });
+    }
+
+    // ---------- Tabs ----------
+    function switchTab(tabKey) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabKey);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabKey;
+        btn.classList.toggle('bg-indigo-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('shadow-sm', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+    });
+    document.querySelectorAll('.jump-chip').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-jump')));
+    });
+
+    // ---------- Mask Toggle ----------
+    const maskBtn = document.getElementById('maskToggleBtn');
+    maskBtn.addEventListener('click', () => {
+      const masked = document.body.classList.toggle('mask-answer');
+      if (!masked) {
+        document.querySelectorAll('.correct-box.revealed').forEach(el => el.classList.remove('revealed'));
+      }
+      maskBtn.textContent = masked ? '顯示全部 O 例句' : '遮住 O 例句';
+      maskBtn.classList.toggle('bg-emerald-600', masked);
+      maskBtn.classList.toggle('text-white', masked);
+      maskBtn.classList.toggle('border-emerald-600', masked);
+      maskBtn.classList.toggle('bg-emerald-50', !masked);
+      maskBtn.classList.toggle('text-emerald-800', !masked);
+      maskBtn.classList.toggle('border-emerald-300', !masked);
+    });
+
+    // ---------- 60-Min Timer ----------
+    let remainingSec = 60 * 60;
+    let timerHandle = null;
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerToggleBtn = document.getElementById('timerToggleBtn');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+
+    function renderTimer() {
+      const m = Math.floor(remainingSec / 60);
+      const s = remainingSec % 60;
+      timerDisplay.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    timerToggleBtn.addEventListener('click', () => {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+        timerToggleBtn.textContent = '繼續';
+      } else {
+        timerToggleBtn.textContent = '暫停';
+        timerHandle = setInterval(() => {
+          if (remainingSec > 0) {
+            remainingSec -= 1;
+            renderTimer();
+          } else {
+            clearInterval(timerHandle);
+            timerHandle = null;
+            timerToggleBtn.textContent = '完成';
+          }
+        }, 1000);
+      }
+    });
+
+    timerResetBtn.addEventListener('click', () => {
+      if (timerHandle) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      remainingSec = 60 * 60;
+      renderTimer();
+      timerToggleBtn.textContent = '開始';
+    });
+
+    // ---------- Quiz Controls ----------
+    document.getElementById('filterWrong16').addEventListener('click', (e) => {
+      state16.onlyWrong = !state16.onlyWrong;
+      e.target.textContent = state16.onlyWrong ? '顯示全部' : '只看錯題';
+      renderQuiz(quiz16Data, state16, 'quiz16Container', 'score16');
+    });
+    document.getElementById('resetQuiz16').addEventListener('click', () => {
+      state16.answers = {};
+      state16.onlyWrong = false;
+      document.getElementById('filterWrong16').textContent = '只看錯題';
+      renderQuiz(quiz16Data, state16, 'quiz16Container', 'score16');
+    });
+    document.getElementById('resetQuiz6').addEventListener('click', () => {
+      state6.answers = {};
+      renderQuiz(quiz6Data, state6, 'quiz6Container', 'score6');
+    });
+
+    // ---------- Init ----------
+    renderSectionCards('part1', 'cards-part1');
+    renderSectionCards('part2', 'cards-part2');
+    renderSectionCards('part3', 'cards-part3');
+    renderQuiz(quiz16Data, state16, 'quiz16Container', 'score16');
+    renderQuiz(quiz6Data, state6, 'quiz6Container', 'score6');
+    updateProgress();
+    renderTimer();
+  </script>
+</body>
+</html>
